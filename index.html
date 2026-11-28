@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ремонт и запчасти</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F3F5; --surface:#FFFFFF; --ink:#12161C; --muted:#5A6572; --line:#D8DEE4;
+  --accent:#D63F0A; --accent-ink:#FFFFFF; --ok:#1B7A3E; --low:#B45309; --out:#B42318; --pic:#E4E9EE;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101317; --surface:#181D23; --ink:#EEF1F4; --muted:#9AA6B2; --line:#2A323B;
+    --accent:#FF7A45; --accent-ink:#1A0D06; --ok:#5CD48A; --low:#F5B14A; --out:#FF8A80; --pic:#222A33; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101317; --surface:#181D23; --ink:#EEF1F4; --muted:#9AA6B2; --line:#2A323B;
+  --accent:#FF7A45; --accent-ink:#1A0D06; --ok:#5CD48A; --low:#F5B14A; --out:#FF8A80; --pic:#222A33; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Manrope",system-ui,sans-serif;min-height:100vh}
+h1,h2{font-family:"Unbounded",system-ui,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0}
+.pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font:700 14px "Manrope",sans-serif;cursor:pointer}
+.pill.cartb{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{padding:26px 0 18px}
+.hero h1{font-size:clamp(34px,10vw,56px);font-weight:800;letter-spacing:-.02em}
+.hero p,.sub{color:var(--muted);margin:12px 0 0}
+.big{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:12px;font-family:inherit;cursor:pointer}
+.big b{font:600 20px "Unbounded",sans-serif}
+.big span{color:var(--muted);font-size:15px}
+.back{border:0;background:none;color:var(--muted);font:700 16px "Manrope",sans-serif;padding:6px 0;cursor:pointer;margin:4px 0 12px}
+h2{font-size:clamp(24px,7vw,34px);font-weight:800}
+.brand{font:700 13px "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.models,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.model{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:16px 14px;font:700 16px "Manrope",sans-serif;text-align:left;cursor:pointer;min-height:62px}
+.list{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row small{display:block;color:var(--muted);font-weight:500;font-size:14px}
+.rr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none;width:128px}
+.price{font:600 16px "Unbounded",sans-serif;white-space:nowrap}
+.free{color:var(--accent)}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;background:var(--pic);display:flex;align-items:center;justify-content:center;font:800 40px "Unbounded",sans-serif;color:var(--muted);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body .price{margin-top:auto}
+.stock{font-size:14px;font-weight:700;color:var(--ok)}
+.stock.low{color:var(--low)} .stock.out{color:var(--out)}
+.name{font-weight:700;font-size:17px}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:11px;font:700 15px "Manrope",sans-serif;cursor:pointer;width:100%;text-align:center;text-decoration:none;display:block}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.step{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;width:100%}
+.step button{border:0;background:none;color:var(--ink);width:42px;height:40px;font-size:22px;cursor:pointer}
+.step button:disabled{color:var(--line);cursor:not-allowed}
+.step b{min-width:24px;text-align:center}
+.msg{padding:24px;text-align:center;color:var(--muted);background:var(--surface);border:1.5px dashed var(--line);border-radius:16px}
+[hidden]{display:none!important}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:5}
+.sheet{background:var(--bg);width:100%;max-width:680px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto}
+.sheet h2{font-size:24px;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--muted)}
+.line .step{flex:none;width:124px}
+.total{display:flex;justify-content:space-between;font:600 20px "Unbounded",sans-serif;padding:16px 0}
+.acts{display:flex;gap:10px;margin-top:10px}
+.acts .pill{flex:1;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="pill" id="theme" type="button">Тема</button><button class="pill cartb" id="cartb" type="button">Корзина: 0</button></div>
+  <main id="app"></main>
+</div>
+<div class="shade" id="shade" hidden><div class="sheet" id="sheet"></div></div>
+<script>
+const CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vT-cGYCHwF0BfhYdwJJuGLVSeocqcLXvSgbMtmH6gylf7J5giGfUj1DjuNsCFU9j6rX9KvzWoSfcjS4/pub?gid=0&single=true&output=csv";
+const TG="vSATURNv";
+const repairs=[["Замена экрана","дисплейный модуль, 1–2 часа",4500],["Замена аккумулятора","около 40 минут",2000],["Замена разъема зарядки","1–2 часа",1800],["Замена задней крышки","около 1 часа",2500],["Замена стекла камеры","около 30 минут",900],["Замена динамика или микрофона","около 1 часа",1500],["Чистка после попадания влаги","1–2 дня",2000],["Диагностика","определим поломку",0]];
+const models=[["iphone-11","Apple","iPhone 11",1.2],["iphone-12","Apple","iPhone 12",1.4],["iphone-13","Apple","iPhone 13",1.7],["iphone-14","Apple","iPhone 14",2],["galaxy-a54","Samsung","Galaxy A54",0.9],["galaxy-s22","Samsung","Galaxy S22",1.5],["galaxy-s23","Samsung","Galaxy S23",1.7],["redmi-note-11","Xiaomi","Redmi Note 11",0.8],["redmi-note-12","Xiaomi","Redmi Note 12",0.85],["poco-x5","Xiaomi","Poco X5",0.85]];
+const SNAP=[{name:"чехол",price:1000,stock:12,image:""},{name:"зарядка",price:1000,stock:48,image:""},{name:"наушники",price:1000,stock:35,image:""},{name:"аккумулятор",price:2500,stock:9,image:""},{name:"дисплей",price:800,stock:26,image:""}];
+let parts=[], partsState="loading", cart={};
+const $=id=>document.getElementById(id), app=$("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rub=n=>n===0?"Бесплатно":n.toLocaleString("ru-RU")+" ₽";
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const rprice=(b,k)=>b===0?0:Math.round(b*k/50)*50;
+
+function item(key){
+  const a=key.split(":");
+  if(a[0]==="r"){const m=models.find(x=>x[0]===a[1]),r=repairs[+a[2]];return m&&r?{name:r[0]+" — "+m[2],price:rprice(r[2],m[3]),max:9}:null}
+  const p=parts[+a[1]];return p?{name:cap(p.name),price:p.price,max:p.stock}:null;
+}
+function ctrl(key){
+  const it=item(key),q=cart[key]||0; if(!it)return"";
+  if(it.max<=0)return'<button class="btn" disabled>Нет в наличии</button>';
+  if(!q)return'<button class="btn" data-a="add" data-k="'+key+'">В корзину</button>';
+  return'<div class="step"><button data-a="dec" data-k="'+key+'" aria-label="Меньше">−</button><b>'+q+'</b><button data-a="inc" data-k="'+key+'" aria-label="Больше"'+(q>=it.max?" disabled":"")+'>+</button></div>';
+}
+function totals(){let n=0,s=0;for(const k in cart){const it=item(k);if(it){n+=cart[k];s+=cart[k]*it.price}}return{n,s}}
+function updCart(){$("cartb").textContent="Корзина: "+totals().n}
+
+function home(){
+  app.innerHTML='<section class="hero"><h1>Ремонт и запчасти</h1><p>Выберите раздел. Всё нужное можно собрать в корзину и отправить менеджеру.</p></section>'+
+  '<button class="big" data-go="repair"><b>Ремонт техники</b><span>Модели и цены на ремонт</span></button>'+
+  '<button class="big" data-go="shop"><b>Магазин запчастей</b><span>Сколько штук осталось</span></button>'+
+  '<a class="big" href="https://t.me/'+TG+'" target="_blank" rel="noopener"><b>Написать менеджеру</b><span>Личный чат в Telegram</span></a>';
+}
+function repairList(){
+  let h='<button class="back" data-go="">← Назад</button><h2>Выберите модель</h2><p class="sub">Нажмите на свой телефон, чтобы увидеть цены.</p>';
+  [...new Set(models.map(m=>m[1]))].forEach(b=>{h+='<div class="brand">'+b+'</div><div class="models">'+models.filter(m=>m[1]===b).map(m=>'<button class="model" data-go="m-'+m[0]+'">'+m[2]+'</button>').join("")+'</div>'});
+  app.innerHTML=h;
+}
+function model(id){
+  const m=models.find(x=>x[0]===id);if(!m){location.hash="repair";return}
+  app.innerHTML='<button class="back" data-go="repair">← К моделям</button><h2>'+m[2]+'</h2><p class="sub">Ремонт и замена деталей</p><div class="list">'+
+  repairs.map((r,i)=>{const p=rprice(r[2],m[3]);return'<div class="row"><div>'+r[0]+'<small>'+r[1]+'</small></div><div class="rr"><div class="price'+(p===0?" free":"")+'">'+rub(p)+'</div>'+ctrl("r:"+id+":"+i)+'</div></div>'}).join("")+
+  '</div><p class="note">Цены ориентировочные: точную стоимость менеджер назовет после диагностики.</p>';
+}
+function stockHTML(n){return n<=0?'<div class="stock out">Нет в наличии</div>':n<=5?'<div class="stock low">Осталось мало: '+n+' шт.</div>':'<div class="stock">Осталось '+n+' шт.</div>'}
+function shop(){
+  let h='<button class="back" data-go="">← Назад</button><h2>Магазин запчастей</h2><p class="sub">Под каждым товаром показано, сколько штук осталось.</p>';
+  if(partsState==="loading")h+='<div class="msg">Загружаем товары…</div>';
+  else if(partsState==="error")h+='<div class="msg">Не удалось загрузить товары. <button class="pill" data-a="retry">Обновить</button></div>';
+  else if(!parts.length)h+='<div class="msg">Товаров пока нет.</div>';
+  else h+=(partsState==="cached"?'<p class="note">Не удалось обновить остатки, показаны сохраненные данные.</p>':'')+'<div class="grid">'+parts.map((p,i)=>{
+    const pic=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">':esc(cap(p.name).charAt(0));
+    return'<div class="card"><div class="pic">'+pic+'</div><div class="body">'+stockHTML(p.stock)+'<div class="name">'+esc(cap(p.name))+'</div><div class="price">'+rub(p.price)+'</div>'+ctrl("p:"+i)+'</div></div>'}).join("")+'</div>';
+  app.innerHTML=h;
+}
+function view(){
+  const h=location.hash.slice(1);
+  if(h==="repair")repairList();else if(h.startsWith("m-"))model(h.slice(2));else if(h==="shop")shop();else home();
+  updCart();if(!$("shade").hidden)sheet();
+}
+function sheet(){
+  const t=totals();if(!t.n){$("shade").hidden=true;return}
+  const keys=Object.keys(cart).filter(k=>item(k));
+  const msg="Здравствуйте! Хочу заказать:\n"+keys.map(k=>{const it=item(k);return"- "+it.name+" × "+cart[k]+" = "+rub(cart[k]*it.price)}).join("\n")+"\nИтого: "+rub(t.s);
+  $("sheet").innerHTML='<h2>Корзина</h2>'+keys.map(k=>{const it=item(k),q=cart[k];
+    return'<div class="line"><div><b>'+esc(it.name)+'</b><small>'+rub(it.price)+'</small></div><div class="step"><button data-a="dec" data-k="'+k+'" aria-label="Меньше">−</button><b>'+q+'</b><button data-a="inc" data-k="'+k+'" aria-label="Больше"'+(q>=it.max?" disabled":"")+'>+</button></div></div>'}).join("")+
+  '<div class="total"><span>Итого</span><span>'+rub(t.s)+'</span></div><a class="btn" href="https://t.me/'+TG+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Отправить менеджеру в Telegram</a>'+
+  '<div class="acts"><button class="pill" data-a="clear">Очистить</button><button class="pill" data-a="close">Закрыть</button></div>';
+}
+function parseCSV(t){const rows=[];let row=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===","){row.push(c);c=""}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(c);rows.push(row);row=[];c=""}else c+=ch}
+  if(c!==""||row.length){row.push(c);rows.push(row)}return rows}
+function load(){
+  partsState="loading";
+  fetch(CSV_URL).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const rows=parseCSV(t).filter(r=>r.some(x=>x.trim())),h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.indexOf(k);
+    parts=rows.slice(1).map(r=>({name:(r[ix("name")]||"").trim(),price:parseFloat((r[ix("price")]||"0").replace(",","."))||0,stock:Math.max(0,parseInt(r[ix("stock")],10)||0),image:(r[ix("image")]||"").trim()})).filter(p=>p.name);
+    partsState="ok";view();
+  }).catch(()=>{parts=SNAP.slice();partsState="cached";view()});
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){location.hash=g.dataset.go;return}
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,k=b.dataset.k;
+  if(a==="retry"){load();view();return}
+  if(a==="clear"){cart={}}
+  else if(a==="close"){$("shade").hidden=true}
+  else{const it=item(k);if(!it)return;const q=cart[k]||0;
+    if(a==="add"||a==="inc"){if(q<it.max)cart[k]=q+1}
+    else if(q<=1)delete cart[k];else cart[k]=q-1}
+  view();
+});
+$("cartb").onclick=()=>{if(!totals().n){alert("Корзина пуста");return}$("shade").hidden=false;sheet()};
+$("shade").onclick=e=>{if(e.target===$("shade"))$("shade").hidden=true};
+$("theme").onclick=()=>{const r=document.documentElement;r.setAttribute("data-theme",getComputedStyle(r).colorScheme==="dark"?"light":"dark")};
+window.addEventListener("hashchange",()=>{window.scrollTo(0,0);view()});
+load();view();
+</script>
+</body>
+</html>
